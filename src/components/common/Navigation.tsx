@@ -51,7 +51,7 @@ const Navigation = () => {
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link to="/feedback" className="btn-outline px-5 py-2.5">Feedback</Link>
-          <Link to="/award" className="btn-primary px-5 py-2.5">Register for IBA</Link>
+          <Link to="/community" className="btn-primary px-5 py-2.5">Join the Community</Link>
         </div>
 
         <button type="button" onClick={() => setOpen((v) => !v)} className="-mr-2 rounded-sm p-2 text-navy lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
@@ -70,7 +70,7 @@ const Navigation = () => {
             <a href="https://impactadvisory.co.tz" target="_blank" rel="noopener noreferrer" className="border-b border-l-2 border-b-stone/70 border-l-transparent py-3.5 pl-3 text-base font-semibold text-ink hover:text-navy">Impact Advisory</a>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link to="/feedback" className="btn-outline">Feedback</Link>
-              <Link to="/award" className="btn-primary">Register</Link>
+              <Link to="/community" className="btn-primary">Join</Link>
             </div>
           </nav>
         </div>

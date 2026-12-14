@@ -5,7 +5,7 @@ import poster from '@/assets/video/legacy-code-highlights.jpg';
 
 // preload="none": nothing of the video is downloaded until the visitor presses play.
 const HighlightsVideo = () => (
-  <section className="section bg-ivory" aria-labelledby="highlights-title">
+  <section id="highlights" className="section scroll-mt-20 bg-ivory" aria-labelledby="highlights-title">
     <Container>
       <Reveal className="mx-auto max-w-4xl text-center">
         <p className="eyebrow justify-center">Impact Business Awards 2026</p>

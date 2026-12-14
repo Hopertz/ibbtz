@@ -1,17 +1,15 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '../common/Container';
 import Reveal from '@/components/common/Reveal';
-import GalaRegistrationForm from '@/components/common/GalaRegistrationForm';
+import { HighlightsVideo } from '@/components/home';
 import hero from '@/assets/photos/hero.jpg';
-import { MOBILE_MONEY_PAYBILLS, PAYMENT_ACCOUNT_NAME, PAYMENT_SUPPORT_PHONES } from '@/data/paymentDetails';
 
-const tiers = [
-  { title: 'Individual', price: 'Tsh 150,000', text: 'One seat at the awards breakfast and ceremony.' },
-  { title: 'Corporate table', price: 'Tsh 2,000,000', text: 'A full table for your organisation, with recognition on the day.' },
-];
-
+// Registration for IBA 2026 is closed: the event took place on 11 December 2026.
+// The old form lives in components/common/GalaRegistrationForm.tsx for the next edition.
 export default function GalaRegistration() {
-  useEffect(() => { document.title = 'Register | Impact Business Awards (IBA) | IBB+ Tanzania'; }, []);
+  useEffect(() => { document.title = 'Impact Business Awards (IBA) 2026 | IBB+ Tanzania'; }, []);
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep text-white">
@@ -20,46 +18,34 @@ export default function GalaRegistration() {
         <Container className="relative py-16 sm:py-24">
           <p className="eyebrow text-gold-soft">Impact Business Awards</p>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.1] sm:text-5xl">Impact Business Awards 2026</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">The Legacy Code: a breakfast celebrating Tanzania's impact-driven businesses and leaders, on 11 December 2026 at 7:30 AM, Hyatt Regency, Dar es Salaam. Register as an individual or book a corporate table.</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
+            The Legacy Code took place on 11 December 2026 at the Hyatt Regency, Dar es Salaam. Thank you to everyone who joined us. Registration for this edition is now closed.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link to="/community" className="btn-gold">Join the IBB+ Community <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/feedback" className="btn-outline-light">Share your feedback</Link>
+          </div>
         </Container>
       </section>
 
-      <section className="section bg-ivory">
+      <HighlightsVideo />
+
+      <section className="section bg-white">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-8">
-              <GalaRegistrationForm />
-            </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-4">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">Registration options</h2>
-              <dl className="mt-5 divide-y divide-stone border-y border-stone">
-                {tiers.map((t) => (
-                  <div key={t.title} className="py-5">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="font-semibold text-ink">{t.title}</dt>
-                      <dd className="font-sans font-bold tabular-nums tracking-normal text-xl text-navy">{t.price}</dd>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-muted">{t.text}</p>
-                  </div>
-                ))}
-              </dl>
-              <h2 className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-ink">Payment</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">All payments are made by mobile money Pay Bill to <span className="font-semibold text-ink">{PAYMENT_ACCOUNT_NAME}</span>. Our team confirms your registration by email.</p>
-              <dl className="mt-4 divide-y divide-stone border-y border-stone">
-                {MOBILE_MONEY_PAYBILLS.map((m) => (
-                  <div key={m.network} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="flex items-center gap-3 text-sm font-semibold text-ink">
-                      <img src={m.logo} alt="" aria-hidden="true" className="h-8 w-14 object-contain object-left" />
-                      {m.network}
-                    </dt>
-                    <dd className="font-sans font-bold tabular-nums tracking-normal text-lg text-navy">{m.number}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">Payment issue? Call {PAYMENT_SUPPORT_PHONES.map((p, i) => (<span key={p.tel}>{i > 0 && ' or '}<a href={`tel:${p.tel}`} className="whitespace-nowrap font-semibold text-navy">{p.display}</a></span>))}</p>
-              <p className="mt-6 text-sm leading-relaxed text-ink-muted">Questions? <a href="mailto:ibb@impactadvisory.co.tz" className="font-semibold text-navy">ibb@impactadvisory.co.tz</a></p>
-            </Reveal>
-          </div>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow justify-center">The next edition</p>
+            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">Be the first to hear about the next awards.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink-muted">
+              Join the IBB+ Community and we will let you know when registration opens for the next Impact Business Awards and breakfast editions.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link to="/community" className="btn-primary">Join the IBB+ Community <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/contactus" className="btn-outline">Get in touch</Link>
+            </div>
+            <p className="mt-8 text-sm text-ink-muted">
+              Questions about a past registration or payment? <a href="mailto:ibb@impactadvisory.co.tz" className="font-semibold text-navy">ibb@impactadvisory.co.tz</a>
+            </p>
+          </Reveal>
         </Container>
       </section>
     </>

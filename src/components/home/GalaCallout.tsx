@@ -3,6 +3,12 @@ import { ArrowRight } from 'lucide-react';
 import { Container } from '../../common/Container';
 import Reveal from '@/components/common/Reveal';
 
+const facts = [
+  { label: 'Edition', value: 'The Legacy Code' },
+  { label: 'Date', value: '11 December 2026' },
+  { label: 'Venue', value: 'Hyatt Regency, Dar es Salaam' },
+];
+
 const GalaCallout = () => (
   <section className="section bg-ivory" aria-labelledby="gala-title">
     <Container>
@@ -10,25 +16,25 @@ const GalaCallout = () => (
         <div className="lg:col-span-7">
           <p className="eyebrow">Impact Business Awards (IBA)</p>
           <h2 id="gala-title" className="mt-5 font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">
-            A breakfast to celebrate the businesses shaping Tanzania's future.
+            Thank you for celebrating the businesses shaping Tanzania's future.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-muted">
-            Join fellow leaders at the Impact Business Awards 2026, The Legacy Code, on 11 December 2026 at 7:30 AM, Hyatt Regency, Dar es Salaam. Register as an individual or reserve a corporate table for your organisation.
+            The Impact Business Awards 2026 brought leaders together for The Legacy Code breakfast. Registration for this edition is closed. Join the IBB+ Community to hear first about the next one.
           </p>
-          <Link to="/award" className="btn-primary mt-8">
-            Register now <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to="/community" className="btn-primary">
+              Join the IBB+ Community <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/feedback" className="btn-outline">Share your feedback</Link>
+          </div>
         </div>
         <dl className="divide-y divide-stone border-y border-stone self-center lg:col-span-5">
-          <div className="flex items-baseline justify-between gap-4 py-5">
-            <dt><span className="block font-semibold text-ink">Individual</span><span className="text-sm text-ink-muted">One seat</span></dt>
-            <dd className="font-sans font-bold tabular-nums tracking-normal text-2xl text-navy">Tsh 150,000</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-4 py-5">
-            <dt><span className="block font-semibold text-ink">Corporate table</span><span className="text-sm text-ink-muted">For your organisation</span></dt>
-            <dd className="font-sans font-bold tabular-nums tracking-normal text-2xl text-navy">Tsh 2,000,000</dd>
-          </div>
-          <p className="py-4 text-sm text-ink-muted">Payment by mobile money Pay Bill to Impact Advisory (T) Ltd. Numbers are shown on the registration form.</p>
+          {facts.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-4 py-5">
+              <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted">{f.label}</dt>
+              <dd className="text-right font-semibold text-navy">{f.value}</dd>
+            </div>
+          ))}
         </dl>
       </Reveal>
     </Container>

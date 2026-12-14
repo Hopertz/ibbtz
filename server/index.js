@@ -332,7 +332,13 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'ibbplus-api
 app.get('/api/gala/options', (_req, res) =>
   res.json({ registrationTypes: REGISTRATION_TYPES, paymentMethods: PAYMENT_METHODS, amounts: AMOUNTS }));
 
+// IBA 2026 is over: public registration stays closed unless GALA_REGISTRATION_OPEN=true. Admins can still add guests.
+const GALA_REGISTRATION_OPEN = process.env.GALA_REGISTRATION_OPEN === 'true';
+
 app.post('/api/gala/registrations', rateLimit({ windowMs: 60_000, max: 10 }), (req, res) => {
+  if (!GALA_REGISTRATION_OPEN) {
+    return res.status(410).json({ success: false, message: 'Registration for the Impact Business Awards 2026 is closed.' });
+  }
   const { data, errors } = validateRegistration(req.body || {});
   if (Object.keys(errors).length) {
     return res.status(400).json({ success: false, message: 'Please correct the highlighted fields.', errors });
