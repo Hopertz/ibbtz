@@ -28,8 +28,10 @@ const Navigation = () => {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
+  // Gold underline: always shown under the current page, slides in on hover for the others.
+  const underline = "relative py-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-300 after:content-['']";
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors ${isActive ? 'text-navy' : 'text-ink-muted hover:text-navy'}`;
+    `${underline} ${isActive ? 'text-navy after:scale-x-100' : 'text-ink-muted after:scale-x-0 hover:text-navy hover:after:scale-x-100 focus-visible:after:scale-x-100'}`;
 
   return (
     <header className={`sticky top-0 z-50 border-b bg-ivory/95 backdrop-blur transition-shadow ${scrolled ? 'border-stone shadow-[0_1px_0_0_rgba(0,0,0,0.04)]' : 'border-transparent'}`}>
@@ -42,7 +44,7 @@ const Navigation = () => {
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>
           ))}
-          <a href="https://impactadvisory.co.tz" target="_blank" rel="noopener noreferrer" className="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-ink-muted hover:text-navy">
+          <a href="https://impactadvisory.co.tz" target="_blank" rel="noopener noreferrer" className={`${underline} text-ink-muted after:scale-x-0 hover:text-navy hover:after:scale-x-100 focus-visible:after:scale-x-100`}>
             Impact Advisory
           </a>
         </nav>
@@ -61,11 +63,11 @@ const Navigation = () => {
         <div id="mobile-nav" className="border-t border-stone bg-ivory lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col px-5 py-4 sm:px-8" aria-label="Mobile">
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={({ isActive }) => `border-b border-stone/70 py-3.5 text-base font-semibold ${isActive ? 'text-navy' : 'text-ink'}`}>
+              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={({ isActive }) => `border-b border-l-2 border-b-stone/70 py-3.5 pl-3 text-base font-semibold transition-colors ${isActive ? 'border-l-gold bg-gold/10 text-navy' : 'border-l-transparent text-ink hover:text-navy'}`}>
                 {l.label}
               </NavLink>
             ))}
-            <a href="https://impactadvisory.co.tz" target="_blank" rel="noopener noreferrer" className="border-b border-stone/70 py-3.5 text-base font-semibold text-ink">Impact Advisory</a>
+            <a href="https://impactadvisory.co.tz" target="_blank" rel="noopener noreferrer" className="border-b border-l-2 border-b-stone/70 border-l-transparent py-3.5 pl-3 text-base font-semibold text-ink hover:text-navy">Impact Advisory</a>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link to="/feedback" className="btn-outline">Feedback</Link>
               <Link to="/award" className="btn-primary">Register</Link>
