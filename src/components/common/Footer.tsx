@@ -16,7 +16,6 @@ const navigate = [
 
 const related = [
   { href: 'https://impactadvisory.co.tz', label: 'Impact Advisory Africa' },
-  { href: 'https://www.impactbusinessaward.com', label: 'Impact Business Awards' },
   { href: 'https://impactadvisory.co.tz/csr', label: 'Corporate Social Responsibility' },
 ];
 
