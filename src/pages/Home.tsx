@@ -1,7 +1,7 @@
 import AdvancedSEO from '@/components/common/AdvancedSEO';
 import { seoConfig, generateStructuredData } from '@/config/seo';
 import {
-  HeroSection, AboutSection, EditionSection, WhatWeDoSection, AudienceSection,
+  HeroSection, HighlightsVideo, AboutSection, EditionSection, WhatWeDoSection, AudienceSection,
   GalaCallout, ArticleFeature, SponsorshipSection, PartnersSection, FAQSection, ContactStrip,
 } from '@/components/home';
 
@@ -25,6 +25,7 @@ const Home = () => {
         canonicalUrl={seoConfig.pages.home.url}
       />
       <HeroSection />
+      <HighlightsVideo />
       <AboutSection />
       <EditionSection />
       <WhatWeDoSection />

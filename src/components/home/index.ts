@@ -9,3 +9,4 @@ export { default as SponsorshipSection } from './SponsorshipSection';
 export { default as PartnersSection } from './PartnersSection';
 export { default as FAQSection } from './FAQSection';
 export { default as ContactStrip } from './ContactStrip';
+export { default as HighlightsVideo } from './HighlightsVideo';
